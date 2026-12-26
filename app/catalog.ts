@@ -95,6 +95,10 @@ async function update(f: Film) {
   };
 }
 export async function catalog() {
+  // Vercel functions have a read-only project directory.
+  if (process.env.VERCEL === "1") {
+    return { films: rows.map(seed), live: false };
+  }
   const db = new DatabaseSync("bahar.sqlite");
   try {
     db.exec(

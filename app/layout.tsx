@@ -5,7 +5,7 @@ import "./style.css";
 export const metadata = {
   title: "بهار سینما | معرفی فیلم و سریال",
   description:
-    "فیلم و سریال پیدا کنید، تریلر ببینید و فهرست تماشای خود را بسازید.",
+    "فیلم و سریال پیدا کنید و فهرست تماشای خود را بسازید.",
 };
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (

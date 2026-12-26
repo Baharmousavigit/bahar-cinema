@@ -1,6 +1,13 @@
 import extraMovies from "./movies.json";
 import { DatabaseSync } from "node:sqlite";
-import { readFileSync } from "node:fs";
+import t17868 from "./t17868.json";
+import t25504 from "./t25504.json";
+import t38753 from "./t38753.json";
+import t38963 from "./t38963.json";
+import t396 from "./t396.json";
+import t41007 from "./t41007.json";
+import t768 from "./t768.json";
+const episodesBySeries: Record<string, Episode[]> = { t17868, t25504, t38753, t38963, t396, t41007, t768 };
 import { z } from "zod";
 
 // Only selected titles may enter the catalogue, even when TMDB is enabled.
@@ -46,9 +53,7 @@ function seed(row: string) {
     time,
   ] = row.split("|");
   const tv = pic.startsWith("t");
-  const episodes: Episode[] = tv
-    ? JSON.parse(readFileSync("app/" + pic + ".json", "utf8"))
-    : [];
+  const episodes = episodesBySeries[pic] ?? [];
   return {
     pic,
     id,
@@ -96,7 +101,7 @@ async function update(f: Film) {
 }
 export async function catalog() {
   // Vercel functions have a read-only project directory.
-  if (process.env.VERCEL === "1") {
+  if (process.env.VERCEL === "1" || process.env.NETLIFY_STATIC === "1") {
     return { films: rows.map(seed), live: false };
   }
   const db = new DatabaseSync("bahar.sqlite");

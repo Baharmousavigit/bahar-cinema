@@ -1,11 +1,19 @@
 import { catalog } from "./catalog";
 import Cinema from "./cinema";
-export const dynamic = "force-dynamic";
+import { Suspense } from "react";
+import StaticCinema from "./static-cinema";
 type Props = {
   searchParams: Promise<{ id?: string; person?: string; view?: string; q?: string }>;
 };
 export default async function Page({ searchParams }: Props) {
   const { films, live } = await catalog();
+  if (process.env.NETLIFY_STATIC === "1") {
+    return (
+      <Suspense fallback={<Cinema films={films} live={false} initialQuery="" />}>
+        <StaticCinema films={films} />
+      </Suspense>
+    );
+  }
   const { id, person, view, q } = await searchParams;
   return (
     <Cinema

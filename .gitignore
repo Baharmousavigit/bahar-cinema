@@ -1,4 +1,6 @@
 node_modules/
+out/
+.netlify/
 .next/
 .bahar-next/
 *.sqlite*
